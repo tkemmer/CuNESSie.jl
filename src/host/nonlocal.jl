@@ -23,7 +23,7 @@ function LinearAlgebra.diag(A::NonlocalSystemMatrix{T}, k::Int = 0) where T
     Kʸ = ReYukawaPotentialMatrix{DoubleLayer}(A.Ξ, A.elements, yukawa(A.params))
     V  = LaplacePotentialMatrix{SingleLayer}(A.Ξ, A.elements)
     σ  = T(2π) .* ones(T, size(A.Ξ, 1))
-    [ σ .- diag(Kʸ); diag(V) ; σ ]
+    [ σ .- diag(Kʸ); .-diag(V) ; σ ]
 end
 
 @inline function LinearAlgebra.mul!(

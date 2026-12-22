@@ -54,7 +54,7 @@ end
 @inline function _regularyukawapot_single(rn ::T, yuk::T) where T
     rn < _etol(rn) && return -yuk
     sn = yuk * rn
-    sn ≥ 0.1 ?
+    sn ≥ T(0.1) ?
         CUDA.expm1(-sn) / rn :
         _regularyukawapot_single_series(sn) / rn
 end
@@ -75,7 +75,7 @@ end
     rn < _etol(rn) && return yuk * yuk / T(3.4641016151377544)
     sn = yuk * rn
     con = cs / (rn * rn * rn)
-    sn ≥ 0.1 ?
+    sn ≥ T(0.1) ?
         (T(1) - (T(1) + sn) * CUDA.exp(-sn)) * con :
         _regularyukawapot_double_series(sn) * con
 end

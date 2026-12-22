@@ -97,6 +97,20 @@ end
         @test res[5] ≈ Radon.regularyukawapot(T(.0001) .* x, o, yuk)
         @test res[6] ≈ Radon.regularyukawapot(T(.00001) .* x, o, yuk)
     end
+
+    # small distances but large exponents (|x - ξ| < 0.1, yukawa ⋅ |x - ξ| ≥ 0.1)
+    for T in [Float32, Float64]
+        yuk  = T(100)
+        rns  = T[.001, .002, .01, .05, .09]
+        vals = CuArray(rns)
+        dst  = CuArray{T}(undef, length(rns))
+
+        @cuda _regularyukawapot_single_kernel!(dst, vals, length(rns), yuk)
+        res = Array(dst)
+        for (r, rn) in zip(res, rns)
+            @test r ≈ T(expm1(-Float64(yuk) * rn) / rn)
+        end
+    end
 end
 
 @testset "_regularyukawapot_double" begin

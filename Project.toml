@@ -13,15 +13,18 @@ NESSie = "f00e83c4-bd01-11e9-272c-ff1b96fb444d"
 Preconditioners = "af69fa37-3177-5a40-98ee-561f696e4fcd"
 
 [weakdeps]
+FillArrays = "1a297f60-69ca-5386-bcde-b61e274b549b"
 SciMLBase = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
 
 [extensions]
+CuNESSieFillArraysExt = "FillArrays"
 CuNESSieSciMLBaseExt = "SciMLBase"
 
 [compat]
 Adapt = "3.3, 4"
 Aqua = "0.8"
 CUDA = "5.1, 6.0"
+FillArrays = "1.7"
 IterativeSolvers = "0.8, 0.9"
 LinearAlgebra = "1.8"
 NESSie = "1.3"

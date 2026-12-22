@@ -40,7 +40,7 @@ end
 
 function φΣ(
     Ξ::Vector{Vector{T}},
-    proc::PostProcessor{T, LocalBEMResult{T, Triangle{T}}}
+    proc::PostProcessor{T, <:LocalBEMResult{T, Triangle{T}}}
 ) where T
     εΩ = proc.bem.model.params.εΩ
     εΣ = proc.bem.model.params.εΣ
@@ -55,7 +55,7 @@ end
 
 function φΣ(
     Ξ::Vector{Vector{T}},
-    proc::PostProcessor{T, NonlocalBEMResult{T, Triangle{T}}}
+    proc::PostProcessor{T, <:NonlocalBEMResult{T, Triangle{T}}}
 ) where T
     εΩ   = proc.bem.model.params.εΩ
     εΣ   = proc.bem.model.params.εΣ

@@ -5,7 +5,33 @@ using CuNESSie:
 
 using CUDA
 
-@test_skip "_cathethus"
+@testset "_cathethus" begin
+    using CuNESSie: _cathethus
+
+    function _cathethus_kernel!(
+        dst ::CuDeviceVector{T},
+        hyps::CuDeviceVector{T},
+        coss::CuDeviceVector{T}
+    ) where T
+        for i in eachindex(dst)
+            dst[i] = _cathethus(hyps[i], coss[i])
+        end
+        nothing
+    end
+
+    for T in [Float32, Float64]
+        hyps = CuArray(T[5, 5, 5, 5, 2, 2, 2, 0, √2])
+        coss = CuArray(T[.6, -.6, .8, -.8, 0, 1, -1, .5, √.5])
+        dst  = CuArray{T}(undef, 9)
+
+        @cuda _cathethus_kernel!(dst, hyps, coss)
+        res = Array(dst)
+        @test res[1:4] ≈ T[4, 4, 3, 3]
+        @test res[5] ≈ T(2)
+        @test res[6:8] == zeros(T, 3)
+        @test res[9] ≈ one(T)
+    end
+end
 
 @testset "_clamp" begin
     using CuNESSie: _clamp
